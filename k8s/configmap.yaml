@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bugtrack-config
+  namespace: bugtrack
+data:
+  JWT_EXPIRES_IN: "1h"
+  AUTH_SERVICE_URL: "http://auth-service:3001"
+  PROJECT_SERVICE_URL: "http://project-service:3002"
+  TICKET_SERVICE_URL: "http://ticket-service:3003"
+  COMMENT_SERVICE_URL: "http://comment-service:3004"

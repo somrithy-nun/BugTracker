@@ -1,0 +1,365 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172026;
+  background: #edf2f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.shell {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.topbar,
+.metrics,
+.workbench {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.brand span,
+.row span,
+.metric span,
+.muted {
+  color: #66757f;
+}
+
+.icon-button,
+.primary,
+.secondary {
+  border: 0;
+  border-radius: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.icon-button,
+.primary {
+  background: #0f766e;
+  color: white;
+}
+
+.icon-button {
+  width: 42px;
+  padding: 0;
+}
+
+.primary {
+  width: 100%;
+  font-weight: 700;
+}
+
+.secondary {
+  width: 100%;
+  background: #edf2f0;
+  color: #172026;
+  font-weight: 700;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.metric,
+.panel,
+.auth-panel,
+.status-panel {
+  background: #ffffff;
+  border: 1px solid #dbe4e0;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(37, 55, 49, 0.08);
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+}
+
+.metric strong {
+  display: block;
+  font-size: 26px;
+}
+
+.workbench {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 18px;
+}
+
+.panel {
+  padding: 18px;
+}
+
+.panel h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+.inline-form,
+.ticket-form,
+.auth-panel {
+  display: grid;
+  gap: 10px;
+}
+
+.inline-form {
+  grid-template-columns: 1fr 1fr 42px;
+}
+
+.ticket-form {
+  grid-template-columns: 1fr 1fr;
+}
+
+.ticket-form textarea,
+.ticket-form .primary {
+  grid-column: 1 / -1;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid #cbd8d3;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fbfdfc;
+  color: #172026;
+}
+
+textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.row {
+  border: 1px solid #e3ebe7;
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.ticket-row {
+  grid-template-columns: 1fr auto;
+  align-items: start;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 12px;
+  color: #172026;
+  background: #d9f1eb;
+}
+
+.badge.high,
+.badge.critical {
+  background: #ffd8c2;
+}
+
+.badge.low {
+  background: #dcebd1;
+}
+
+.notice {
+  width: min(1180px, 100%);
+  margin: 0 auto 16px;
+  border-radius: 8px;
+  background: #fff0e8;
+  color: #8a2d0f;
+  border: 1px solid #ffc6aa;
+  padding: 12px;
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 20;
+  width: min(420px, calc(100vw - 32px));
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 8px;
+  border: 1px solid #b9d7cf;
+  background: #ffffff;
+  color: #172026;
+  box-shadow: 0 14px 36px rgba(37, 55, 49, 0.18);
+  padding: 12px 12px 12px 14px;
+}
+
+.toast.danger {
+  border-color: #ffc6aa;
+  background: #fff7f2;
+}
+
+.toast-close {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    linear-gradient(135deg, rgba(185, 78, 37, 0.12), transparent 42%),
+    #edf2f0;
+}
+
+.status-panel {
+  width: min(460px, 100%);
+  padding: 28px;
+  display: grid;
+  gap: 12px;
+  text-align: center;
+  justify-items: center;
+}
+
+.status-panel h1 {
+  margin: 4px 0 0;
+  font-size: 28px;
+}
+
+.status-panel p {
+  margin: 0;
+  color: #66757f;
+}
+
+.status-actions {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.auth {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    linear-gradient(135deg, rgba(15, 118, 110, 0.14), transparent 42%),
+    #edf2f0;
+}
+
+.auth-panel {
+  width: min(420px, 100%);
+  padding: 24px;
+}
+
+.auth-brand {
+  margin-bottom: 8px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  background: #edf2f0;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.tabs button {
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  min-height: 36px;
+  color: #40515c;
+}
+
+.tabs .active {
+  background: #ffffff;
+  color: #172026;
+  box-shadow: 0 1px 5px rgba(37, 55, 49, 0.12);
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+  color: #40515c;
+}
+
+@media (max-width: 840px) {
+  .shell {
+    padding: 16px;
+  }
+
+  .metrics,
+  .workbench,
+  .inline-form,
+  .ticket-form {
+    grid-template-columns: 1fr;
+  }
+
+  .inline-form .icon-button,
+  .ticket-form textarea,
+  .ticket-form .primary {
+    grid-column: auto;
+  }
+}

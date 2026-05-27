@@ -1,0 +1,90 @@
+upstream keycloak_cluster {
+    #ip_hash;
+    server 172.16.0.181:8443 ;
+    server 172.16.0.16:8443 ;
+}
+
+upstream keycloak_metrics {
+    server 172.16.0.181:9000 ;
+    server 172.16.0.16:9000 ;
+}
+
+
+map $request_method $loggable {
+    default 0;
+    POST    1;
+    GET     2;
+}
+
+
+log_format custom   '$remote_addr- $remote_user [$time_local] "$request" '
+                    '$status $body_bytes_sent "http_referer" '
+                    '"$http_user_agent" "$http_x_forwarded_for"'
+                    '<--->  upstream: $upstream_addr  <---> ';
+
+log_format debug '$remote_addr | xff: $http_x_forwarded_for | uri: $request_uri';
+access_log /var/log/nginx/debug.log debug;
+error_log /var/log/nginx/error.log debug;
+
+server {
+
+    server_name test.sso.mptc.gov.kh;
+    real_ip_header X-Forwarded-For;
+    real_ip_recursive on;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-Host $host;
+
+    location  ^~ /admin/  {
+        allow 103.16.63.99;
+        deny all;
+        error_page 403 =503;
+        proxy_pass https://keycloak_cluster;
+     }
+
+
+    location / {
+        proxy_pass https://keycloak_cluster;
+        access_log /var/log/nginx/keycloak_access.log custom if=$loggable;
+        proxy_ssl_server_name on;
+        proxy_ssl_name test.sso.mptc.gov.kh;
+
+        # Increase buffer sizes to handle large headers
+        proxy_buffer_size 128k;
+        proxy_buffers 4 256k;
+        proxy_busy_buffers_size 256k;
+    }
+    
+
+
+    location /metrics {
+        proxy_pass https://keycloak_metrics/metrics;
+    }
+
+    
+    location /health {
+        proxy_pass https://keycloak_metrics/health;
+    }
+
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/test.sso.mptc.gov.kh/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/test.sso.mptc.gov.kh/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+
+}
+
+server {
+    if ($host = test.sso.mptc.gov.kh) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+
+    server_name test.sso.mptc.gov.kh;
+    listen 80;
+    return 404; # managed by Certbot
+
+}
